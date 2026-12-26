@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python is all you need? — A coding agent benchmark</title>
+<meta name="description" content="One model, three toolsets, 42 live trials. Compare Python via uv, Bash, and four coding tools on six independently graded tasks.">
+<style>
+:root{--ink:#162e2c;--paper:#f8f6ed;--green:#00694f;--lime:#cafa7b;--line:#c5cec2;--mono:ui-monospace,'Courier New',monospace}
+*{box-sizing:border-box}body{margin:auto;padding:0 6%;max-width:1120px;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}a{color:inherit;text-underline-offset:4px}a:hover{color:var(--green)}nav,footer,.head,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav,footer,.tag,button,th,.scale{font: bold 13px/1.5 var(--mono)}nav{padding:24px 0;border-bottom:1px solid var(--ink)}nav span{display:flex;align-items:center;gap:10px}nav b{background:var(--ink);color:var(--lime);padding:3px 7px;border-radius:4px}.hero{display:grid;grid-template-columns:1fr 30%;align-items:center;gap:4%;padding:60px 0 42px}.hero svg{width:100%;height:auto}.tag,.scale{text-transform:uppercase;letter-spacing:.07em;color:var(--green)}h1,h2,p{margin:0}h1{font-size:clamp(54px,7vw,88px);line-height:.98;letter-spacing:-.075em;margin:18px 0 24px}h1 em{color:var(--green);font-style:normal}.hero p{max-width:540px;font-size:19px;line-height:1.55}h2{font-size:27px;line-height:1.2;letter-spacing:-.04em}.panel{padding:28px 32px;border:1px solid var(--line);border-radius:14px;background:#fffef9;box-shadow:0 5px 0 #e5e8dc}.controls{gap:4px;background:#ebeee5;border-radius:8px;padding:4px}button{border:none;border-radius:5px;padding:8px 12px;color:var(--ink);background:none;cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:white}button:hover{outline:1px solid var(--green)}.scale{margin:28px 0 12px;font-size:12px}.bar{display:grid;grid-template-columns:110px 1fr 65px;align-items:center;gap:12px;font: bold 15px var(--mono);margin:13px 0}.bar i{display:block;height:24px;background:repeating-linear-gradient(90deg,#e6ebe2 0 1px,transparent 1px 25%);border-right:1px solid #e6ebe2}.bar i:before{display:block;content:'';background:#8da39b;height:100%;width:var(--w);border-radius:0 3px 3px 0;transition:width .25s}.bar.py{color:var(--green)}.py i:before{background:var(--green)}.bar strong{text-align:right}table{width:100%;border-collapse:collapse;font:15px var(--mono);margin:26px 0 16px}th,td{text-align:right;border-top:1px solid var(--line);padding:12px 0}th:first-child,td:first-child{text-align:left}tbody tr:last-child{color:var(--green);font-weight:bold}.note{font-size:14px;color:#425853}.details{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:48px 0}.details p{margin:14px 0}footer{border-top:1px solid var(--ink);padding:22px 0 38px}code{font: .92em var(--mono)}
+@media(max-width:720px){body{padding:0 4%}.hero{grid-template-columns:1fr;padding:36px 0 28px}.hero svg{display:none}.hero p{font-size:17px}.panel{padding:20px 14px}.bar{grid-template-columns:84px 1fr 46px;gap:6px;font-size:13px}.bar i{height:20px}.details{display:block;padding:32px 0 12px}.details h2{margin-top:16px}table,th{font-size:12px}.tag,nav,footer{font-size:11px}button{font-size:12px;padding:7px 10px}h2{font-size:24px}}
+</style>
+<nav><span><b>&gt;_</b> AGENT BENCHMARK / 01</span><a href="https://github.com/scristobal/py-is-all-u-need">GitHub ↗</a></nav>
+<main>
+<section class="hero"><div>
+<div class="tag">GPT-6.3 Astra · Medium reasoning</div>
+<h1>Python is <em>all</em><br>you need?</h1>
+<p>One Python tool passed the same six coding tasks as Bash and a four-tool setup. It used fewer input tokens, but the cost advantage nearly vanished in a Git checkout.</p></div>
+<svg viewBox="0 0 260 240" aria-hidden="true">
+<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#b6c4b8"/></pattern></defs>
+<rect width="260" height="240" fill="url(#dots)"/>
+<g transform="translate(13 20) rotate(4 110 100)"><rect x="6" y="7" width="222" height="190" rx="13" fill="#9fb3a4"/><rect width="222" height="190" rx="13" fill="#162e2c"/><path stroke="#526863" d="M0 29H222"/><g fill="#f8f6ed"><circle cx="16" cy="15" r="3"/><circle cx="27" cy="15" r="3"/><circle cx="38" cy="15" r="3"/></g><path fill="#cafa7b" d="M37 145h14v-14h95v-20H78V99H66V65h12V53h60V43h31v10h12v28h-49v-7H91v16h68v10h12v41h-12v11H68v11H37z"/><path fill="#162e2c" d="M159 56h8v8h-8z"/><path stroke="#ff885e" stroke-width="4" fill="none" d="M181 72h13l6-6m-6 6 6 6"/><path stroke="#f8f6ed" stroke-width="4" fill="none" d="m18 46 8 8-8 8m14 0h12"/></g></svg>
+</section>
+<section class="panel" aria-label="Benchmark results">
+<div class="head"><h2>Three toolsets, 36 runs</h2><div class="controls" role="group" aria-label="Rename task environment"><button aria-pressed="true">Original</button><button aria-pressed="false">With Git</button></div></div>
+<div id="results" aria-live="polite">
+<div class="scale">Mean input tokens per run · 0–2,000</div>
+<div class="bar">Four tools<i style="--w:84%"></i><strong>1,680</strong></div>
+<div class="bar">Bash only<i style="--w:84.35%"></i><strong>1,687</strong></div>
+<div class="bar py">Python / uv<i style="--w:68.45%"></i><strong>1,369</strong></div>
+<table aria-label="Pass counts, average output tokens and time per run, and total estimated cost"><thead><tr><th>Toolset</th><th>Pass</th><th>Out/run</th><th>Time/run</th><th>Total $</th></tr></thead>
+<tbody><tr><td>Four tools</td><td>12/12</td><td>197</td><td>13.95s</td><td>0.2556</td></tr><tr><td>Bash</td><td>12/12</td><td>220</td><td>13.70s</td><td>0.2675</td></tr><tr><td>Python</td><td>12/12</td><td>227</td><td>13.14s</td><td>0.2403</td></tr></tbody></table>
+<p class="note">All six rename runs tried Git in a plain directory. Switch to “With Git” to replace them with six fresh runs in a committed repository.</p>
+</div></section>
+<section class="details"><div><h2>What did the agent choose?</h2><p>Given four tools, the model called Bash 25 times and Edit once. It never called Read or Write. In 7 of 12 Bash-only runs, it launched Python itself.</p><p>“Python only” means one interface: <code>uv run --script -</code>. Python could still start subprocesses, just as Bash could run Python.</p></div>
+<div><h2>How we tested</h2><p>Two repetitions each: edit JSON, preserve CRLF, rename across modules, summarize logs, fix an interval merge, and add a CLI flag. Every trial started fresh and was graded by hidden checks.</p><p>Costs use catalog rates. With few repetitions and concurrent runs, the small timing and cost gaps are inconclusive. <a href="https://github.com/scristobal/py-is-all-u-need#design">Read the method ↗</a></p></div></section>
+</main>
+<footer><a href="https://github.com/scristobal/py-is-all-u-need/tree/main/results">Raw trials ↗</a><a href="https://github.com/scristobal/py-is-all-u-need#reproduce">Reproduce ↗</a><a href="https://ytimesy.com/blog/bash-only">Inspired by Bash-only ↗</a></footer>
+<script>
+const buttons = document.querySelectorAll('button');
+const results = document.querySelector('#results');
+const original = results.innerHTML;
+buttons.forEach((button,index)=>button.onclick=()=>{
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  results.innerHTML=original;
+  if(!index)return;
+  const control=[[1521,198,'13.66s','0.2412'],[1460,212,'12.89s','0.2420'],[1333,232,'13.06s','0.2393']];
+  document.querySelectorAll('.bar').forEach((bar,i)=>{
+    const [tokens,...values]=control[i];
+    bar.querySelector('i').style.setProperty('--w',tokens/20+'%');
+    bar.querySelector('strong').textContent=tokens.toLocaleString('en-US');
+    const cells=document.querySelectorAll('tbody tr')[i].cells;
+    values.forEach((v,j)=>cells[j+2].textContent=v);
+  });
+  results.querySelector('.note').textContent='Only the rename task changed. Python used 9% fewer input tokens than Bash, but the estimated cost difference fell to about 1%.';
+});
+</script>
+</html>
