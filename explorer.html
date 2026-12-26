@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toolbench · Python+uv as the only tool</title>
+<style>
+:root{--ink:#14362f;--green:#00694f;--lime:#cefa87;--dim:#516b62;--rule:#d3dcd1;--mono:ui-monospace,'Courier New',monospace}
+*{box-sizing:border-box}body{margin:auto;max-width:1220px;padding:0 4%;font:16px/1.5 system-ui,sans-serif;background:#f6f5ee;color:var(--ink)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:21px 0;font:600 13px var(--mono);letter-spacing:.04em;border-bottom:1px solid var(--ink)}.logo{background:var(--ink);color:var(--lime);padding:5px 9px;border-radius:6px;margin-right:8px}header span:last-child{color:var(--green)}h1,h2,p{margin:0}h1{font-size:clamp(36px,5.4vw,70px);line-height:1.04;letter-spacing:-.065em;margin:34px 0 12px}h1 span{color:var(--green)}h2{font-size:23px;line-height:1.2;letter-spacing:-.035em}p{color:var(--dim)}.eyebrow{font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--dim);margin-bottom:6px}select,button{cursor:pointer;border:1px solid var(--rule);border-radius:8px;color:var(--ink);font:600 14px system-ui;background:#fffefa;padding:9px 10px}select{max-width:100%}button:hover,select:hover{border-color:var(--green)}:focus-visible{outline:3px solid #399c80;outline-offset:3px}button:disabled,select:disabled{opacity:.68;cursor:default}.panel{background:#fffefa;border:1px solid var(--rule);border-radius:16px;padding:23px 26px;margin:20px 0;box-shadow:0 3px #e5e9dd}.banner{background:var(--ink);color:white;border-color:var(--ink)}.banner .eyebrow{color:var(--lime)}.banner p{color:#d2e0d9;font-size:14px}.banner b{font:700 23px var(--mono)}progress{display:block;width:100%;height:9px;border:0;border-radius:6px;background:#32544b;margin:17px 0 12px;overflow:hidden}progress::-moz-progress-bar{background:var(--lime)}progress::-webkit-progress-bar{background:#32544b}progress::-webkit-progress-value{background:var(--lime)}.scroll{overflow-x:auto;margin:14px 0}table{width:100%;font:14px var(--mono);border-collapse:collapse;white-space:nowrap}th{font-size:12px;color:var(--dim)}th,td{text-align:right;padding:10px 9px;border-bottom:1px solid #e0e6dd}th:first-child,td:first-child{position:sticky;left:0;background:#fffefa;font-weight:bold;text-align:left;padding-left:0}tbody tr:last-child>*{border-bottom:0}tbody th{font-size:14px;color:var(--ink)}td.win{color:var(--green);font-weight:bold;background:#eaf6d9}td.missing{color:#95a59d}td.fail{color:#913820;background:#ffede6}td.full{color:var(--green);background:#eff7eb}td.pending{background:#edf1ee}thead button{font:600 13px var(--mono);padding:6px 9px;min-width:82px}thead button.selected{background:var(--ink);color:var(--lime)}thead small{display:block;font:12px var(--mono);margin-top:5px}.note,details{font-size:14px;color:var(--dim)}details{padding:4px 0 22px}summary{font-size:16px;font-weight:650;cursor:pointer;color:var(--ink)}details p{margin:10px 0;max-width:85ch}footer{border-top:1px solid var(--rule);border-bottom:0;font-size:12px;color:var(--dim)}#environment{overflow-wrap:anywhere;font-family:var(--mono)}.filters{display:flex;gap:8px;flex-wrap:wrap}.notice{font:600 13px var(--mono);color:var(--green)}
+@media(max-width:750px){body{padding:0 3%}.panel{padding:18px 13px}table,tbody th{font-size:12px}th,td{padding:9px 7px}h2{font-size:20px}header{font-size:11px}button,select{font-size:13px}h1{margin-top:24px}.banner b{font-size:20px}}
+#allowance{padding:16px 24px}#windows{display:flex;flex-wrap:wrap;gap:12px 30px}#windows strong{display:block;color:var(--green);font:700 16px var(--mono)}#windows small,#quotaTime{font-size:13px;color:var(--dim)}#runner{font-weight:650}#runner[data-state=paused]{color:#92381a}
+</style>
+<header><span><b class="logo">&gt;_</b> TOOLBENCH</span><span id="total"></span></header>
+<main>
+<h1>One tool: <span>Python+uv</span></h1>
+<p>Compared with four tools and Bash only · 6 coding tasks · 84 attempts per setup</p>
+<p><a href="./is-python-all-you-need/" style="color:inherit"><strong>Is Python all you need?</strong> Read the five-bug study ↗</a> · <a href="./field/" style="color:inherit">Detailed results</a></p>
+<section class="panel banner">
+<div class="row"><div><div class="eyebrow">Full comparison</div><h2 id="headline"></h2></div><b id="grades"></b></div>
+<progress id="progress" aria-label="Completed trials"></progress>
+<p id="caption"></p>
+</section>
+<section class="panel" id="allowance" hidden>
+<div class="row"><div><div class="eyebrow">Codex allowance</div><div id="runner" aria-live="polite"></div><p id="quotaTime"></p></div><div id="windows"></div></div>
+</section>
+<section class="panel">
+<h2>Cost, time and correctness</h2>
+<div class="scroll"><table><thead><tr><th>Setup</th><th>Mean cost</th><th>Mean time</th><th>Passed</th><th>Graded</th></tr></thead><tbody id="overview"></tbody></table></div>
+<p class="note">Each setup gets the same tasks, repetitions, models and reasoning levels. Means include failures.</p>
+</section>
+<section class="panel">
+<div class="row"><h2>Breakdown by control setting</h2><div class="filters"><select id="metric" aria-label="Comparison metric"></select></div></div>
+<div class="scroll"><table aria-label="Model comparison"><thead id="columns"></thead><tbody id="matrix"></tbody></table></div>
+<p id="legend" class="note"></p>
+</section>
+<section class="panel">
+<div class="row"><div><div class="eyebrow">Task detail</div><h2 id="focus"></h2></div><select id="setting" aria-label="Detail setting"></select></div>
+<div class="scroll"><table aria-label="Task outcomes"><thead id="taskHead"></thead><tbody id="tasks"></tbody></table></div>
+<p class="note">Passes / graded trials. Each cell needs two trials. Green means both passed; orange means a failed grade. A dash means not yet graded.</p>
+</section>
+<section id="detail" class="panel" hidden>
+<div class="row"><h2>Trial breakdown</h2><span id="scope" class="notice"></span></div>
+<div class="scroll"><table><thead><tr><th>Toolset</th><th>Passed</th><th>Input</th><th>Output</th><th>Steps</th><th>Calls</th><th>Errors</th><th>Time</th><th>Total USD</th></tr></thead><tbody id="stats"></tbody></table></div>
+<p class="note">Per-trial means, except pass counts, tool errors and total estimated cost.</p>
+</section>
+<details><summary>How to read these results</summary>
+<p>GPT-6.3 Astra and GPT-6 Luna run at low, medium and high effort. Luna also runs at none. Each setting has 36 trials. Every task starts in a fresh Git repository with an initial commit. The comparison only shows performance when every setting is complete. Select a column heading to inspect a setting.</p>
+<p>The tasks cover a precise JSON edit, preserving Windows line endings, a multi-file rename, log aggregation, an interval-merging bug fix and a JavaScript CLI feature. Each trial starts in a fresh directory. Hidden checks grade final files, not the model’s claims. Failed grades count as completed trials. Interrupted requests do not.</p>
+<p>Python+uv runs <code>uv run --project /agent python -</code> in the checkout. The private environment persists for one trial. Python+uv ran separately from the other two setups, so changes in service latency can affect times. Both it and Bash can launch subprocesses. The four-tool baseline adds read, write and exact-match edit to Bash. Tool errors count failed processes, not every error handled by the script. Steps include the final model response.</p>
+<p>Costs use model catalog rates, not an invoice. Small differences are uncertain: timing includes inference, and runs overlap. Use the pass count alongside cost.</p>
+<p id="environment"></p></details>
+</main>
+<footer><span id="cost"></span><a href="./seekable/" style="color:inherit">Real bug: more-itertools #1407 ↗</a><a href="https://scristobal.github.io/py-is-all-u-need/" style="color:inherit">Is Python all you need? ↗</a></footer>
+<script>
+const {batches,interfaces,tasks,size}=/*TRIAL_DATA*/;
+const $=id=>document.getElementById(id);
+const titles={baseline:'Four tools',bash:'Bash only',python:'Python+uv'};
+const labels={config:'JSON edit',crlf:'CRLF edit',rename:'Rename',logs:'Logs',bug:'Bug fix',feature:'CLI flag'};
+const metrics={cost:'Cost per trial',seconds:'Time per trial',pass:'Pass count',coverage:'Completed trials',input:'Input tokens',output:'Output tokens',steps:'Model steps',calls:'Tool calls',errors:'Tool errors'};
+const sum=(data,k)=>data.reduce((s,r)=>s+Number(r[k]),0);
+const mean=(data,k)=>sum(data,k)/data.length;
+const rows=batches.flatMap(b=>b.rows), total=size*batches.length, ready=batches.every(b=>b.ready);
+const perTool=size/interfaces.length;
+const short=b=>({'gpt-6.3-astra':'Astra','gpt-6-luna':'Luna'}[b.model]??b.model);
+const name=b=>`${b.model} · ${b.effort}`;
+function fmt(v,k){
+  if(k==='cost') return '$'+v.toFixed(6);
+  if(k==='seconds') return v.toFixed(2)+'s';
+  if(['input','output'].includes(k))return Math.round(v).toLocaleString('en-US');
+  return v.toFixed(2);
+}
+function cell(tr,value,style=''){
+  const el=document.createElement(!tr.cells.length||tr.parentElement.tagName==='THEAD'?'th':'td');
+  el.textContent=value;el.className=style;tr.append(el);return el;
+}
+function row(id,label){const tr=$(id).insertRow();cell(tr,label);return tr}
+function render(){
+  const index=Number($('setting').value), focus=batches[index], metric=$('metric').value;
+  for(const id of ['columns','matrix','tasks','stats'])$(id).replaceChildren();
+  const head=row('columns','Toolset');
+  const columns=batches.map((b,i)=>{
+    const th=cell(head,''),button=document.createElement('button');
+    button.textContent=`${short(b)} · ${b.effort}`;
+    button.title=name(b);button.className=i===index?'selected':'';
+    button.onclick=()=>{$('setting').value=String(i);render()};
+    const sub=document.createElement('small');sub.textContent=`${b.rows.length} / ${size}`;
+    th.append(button,sub);
+    const data=b.rows;
+    return interfaces.map(m=>{
+      const a=data.filter(r=>r.mode===m);
+      if(metric==='coverage')return a.length;
+      if(metric==='pass')return sum(a,'pass');
+      return mean(a,metric);
+    });
+  });
+  interfaces.forEach((mode,i)=>{
+    const tr=row('matrix',titles[mode]);
+    for(const col of columns){
+      const v=col[i];
+      if(metric==='coverage')cell(tr,`${v}/${perTool}`,v===perTool?'full':v?'pending':'missing');
+      else if(metric==='pass')cell(tr,`${v}/${2*tasks.length}`,v===2*tasks.length?'full':'fail');
+      else cell(tr,fmt(v,metric),v===Math.min(...col)?'win':'');
+    }
+  });
+  $('legend').textContent=metric==='coverage'?'Recorded / planned. Select a column heading to inspect all tasks.':'Each cell covers all six tasks, twice. For numeric metrics, the lowest column mean is highlighted regardless of grades.';
+  $('focus').textContent=name(focus);
+  $('detail').hidden=!focus.ready;
+  $('scope').textContent=name(focus);
+  for(const m of interfaces){
+    const tr=row('tasks',titles[m]);
+    const data=focus.rows.filter(r=>r.mode===m);
+    for(const t of tasks){
+      const a=data.filter(r=>r.task===t),p=sum(a,'pass');
+      cell(tr,a.length?`${p}/${a.length}`:'—',!a.length?'missing':p<a.length?'fail':p===2?'full':'pending');
+    }
+    if(focus.ready){
+      const a=focus.rows.filter(r=>r.mode===m),line=row('stats',titles[m]);
+      cell(line,`${sum(a,'pass')}/${a.length}`);
+      for(const k of ['input','output','steps','calls'])cell(line,fmt(mean(a,k),k));
+      cell(line,sum(a,'errors'));cell(line,fmt(mean(a,'seconds'),'seconds'));cell(line,sum(a,'cost').toFixed(6));
+    }
+  }
+}
+for(const m of ['python','baseline','bash']){
+  const a=rows.filter(r=>r.mode===m),line=row('overview',titles[m]);
+  for(const key of ['cost','seconds'])cell(line,ready?fmt(mean(a,key),key):'—');
+  cell(line,ready?`${sum(a,'pass')}/${a.length}`:'—');
+  cell(line,`${a.length}/${total/interfaces.length}`);
+}
+$('total').textContent=total+' PLANNED TRIALS';
+$('headline').textContent=`${rows.length} of ${total} graded`;
+$('grades').textContent=`${sum(rows,'pass')} passed · ${rows.length-sum(rows,'pass')} failed`;
+$('progress').max=total;$('progress').value=rows.length;
+$('caption').textContent=ready?'Complete. Switch metrics to compare identical workloads across settings.':`${total-rows.length} remaining. Performance comparisons unlock once every setting has full coverage.`;
+$('environment').textContent='Tool environment: '+(batches.find(b=>b.tools)?.tools??'pending');
+$('cost').textContent=`Recorded trials · $${sum(rows,'cost').toFixed(4)} estimated`;
+for(const [v,label] of Object.entries(metrics))if(ready||v==='coverage')$('metric').add(new Option(label,v));
+$('metric').value=ready?'cost':'coverage';$('metric').disabled=!ready;
+batches.forEach((b,i)=>$('setting').add(new Option(name(b),i)));
+const head=row('taskHead','Toolset');for(const t of tasks)cell(head,labels[t]);
+$('setting').onchange=$('metric').onchange=render;
+render();
+// Account data stays out of the generated HTML. Only fetch the local runner's summary.
+const localTime=ms=>new Date(ms).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+async function showAllowance(){
+  try{
+    const response=await fetch('./usage.json',{cache:'no-store'});
+    if(!response.ok) throw Error('Unavailable');
+    const {state,workers,updatedAt,retryAt,usage}=await response.json();
+    const stale=Date.now()>(retryAt??updatedAt)+5*60_000;
+    const text={running:`Running · ${workers} workers`,paused:'Paused · allowance limit',checking:'Checking availability',stopped:'Stopped',complete:'Run complete'}[state];
+    $('runner').dataset.state=state;
+    $('runner').textContent=stale?'Last status · '+text:text;
+    $('quotaTime').textContent=`Checked ${localTime(usage?.checkedAt??updatedAt)}`+(retryAt?` · Next check ${localTime(retryAt)}`:'');
+    $('windows').replaceChildren();
+    for(const w of usage?.windows??[]){
+      const period=w.seconds===604800?'Weekly':w.seconds===18000?'5-hour':w.seconds?`${w.seconds/3600}h`:'Window';
+      const group=document.createElement('div'), label=document.createElement('strong'), reset=document.createElement('small');
+      label.textContent=`${period} · `+(w.remaining==null?'unknown':`${Number(w.remaining.toFixed(1))}% left`);
+      reset.textContent=w.resetAt?`Resets ${localTime(w.resetAt)}`:'Reset unknown';
+      group.append(label,reset);$('windows').append(group);
+    }
+    if(!$('windows').childElementCount)$('windows').textContent='Allowance unknown';
+    $('allowance').hidden=false;
+  }catch{$('allowance').hidden=true;}
+}
+if(['127.0.0.1','localhost','[::1]'].includes(location.hostname)){
+  showAllowance();setInterval(showAllowance,30000);
+}
+</script>
+</html>

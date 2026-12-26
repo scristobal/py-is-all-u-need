@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is Python all you need? — A coding agent benchmark</title>
+<meta name="description" content="Five real bugs, three tool setups, 45 attempts. Compare the cost, time and correctness of Python+uv, Bash only and four tools.">
+<style>
+@@css@@
+.bar{grid-template-columns:110px 1fr 74px}.controls{flex-wrap:nowrap}button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:3px}.details{gap:5%}.details p{font-size:16px}.note{margin-top:8px}.hero h1{font-size:clamp(54px,7vw,84px)}.hero h1 span{white-space:nowrap}nav a,footer a{text-decoration:none}nav a:hover,footer a:hover{text-decoration:underline}
+@media(max-width:720px){.hero h1{font-size:min(13.8vw,72px)}.bar{grid-template-columns:84px 1fr 56px}.controls{width:100%}button{flex:1;padding-inline:5px}.head{gap:16px}.scale{margin-top:20px;font-size:11px}.details p{font-size:16px}.note{font-size:13px}}
+@media(max-width:410px){.panel{padding:18px 10px}.bar{grid-template-columns:73px 1fr 53px;font-size:12px}table,th{font-size:11px}button{font-size:11px}nav,footer{font-size:10px}}
+@media(max-width:350px){table,th{font-size:10px}.tag{font-size:10px}}
+footer .credit{width:100%;margin:4px 0 0;color:#425853;font:14px/1.6 system-ui,sans-serif}footer .credit a{text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){.bar i:before{transition:none}}
+</style>
+</head>
+<body>
+<nav id="top"><span><b>&gt;_</b> AGENT BENCHMARK</span><a href="https://github.com/scristobal/py-is-all-u-need">GitHub ↗</a></nav>
+<main>
+<section class="hero"><div>
+<div class="tag">GPT-6.3 Astra · XHigh reasoning</div>
+<h1>Is Python<br><span><em>all</em> you need?</span></h1>
+<p>@@lead@@</p></div>
+@@snake@@
+</section>
+<section class="panel" aria-label="Benchmark results">
+<div class="head"><h2>Three setups, 45 attempts</h2><div class="controls" role="group" aria-label="Chart metric"><button aria-pressed="true" data-key="cost">Cost</button><button aria-pressed="false" data-key="seconds">Time</button><button aria-pressed="false" data-key="fix">Cost / fix</button></div></div>
+<div aria-live="polite" aria-atomic="true"><div class="scale">Mean cost per attempt · $0–$@@maxCost@@</div>
+@@chart@@
+</div>
+<table aria-label="Verified fixes, mean cost and time per attempt, and cost per verified fix"><thead><tr><th>Setup</th><th>Verified</th><th>Cost</th><th>Time</th><th>$/fix</th></tr></thead>
+<tbody>@@table@@</tbody></table>
+<p class="note">Cost and time are averages across all attempts, including failures. Cost per fix divides total estimated spend by verified fixes. Prices use catalog rates, not subscription charges.</p>
+</section>
+<section class="details" id="method">
+<div><h2>How did Bash only compare?</h2><p>@@comparison@@</p>
+<p>@@projects@@</p></div>
+<div><h2>What counted as a fix?</h2><p>Each setup got three fresh attempts per bug. The patch had to pass the upstream suite, preserve existing tests and include a new test that failed before the fix and passed afterward.</p>
+<p>Four tools meant Bash, read, write and edit. Bash only and Python+uv each exposed one tool that could launch other programs. Python+uv used a fresh private uv project for each attempt.</p></div>
+</section>
+<p class="note">The five bugs came from sqlparse, Click, Jinja, Packaging and Markdown. Python+uv ran separately from the other setups, so service latency may differ. Three attempts per bug can’t establish equal reliability on other projects.</p>
+</main>
+<footer><a href="https://github.com/scristobal/py-is-all-u-need#method">Method ↗</a><a href="https://github.com/scristobal/py-is-all-u-need/blob/main/results/trials.jsonl">Results ↗</a><a href="https://ytimesy.com/blog/bash-only">Inspired by Bash-only ↗</a>
+<p class="credit">Created by Samuel Cristobal. Dedicated to the public domain under <a rel="license" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</p></footer>
+<script>
+const metrics={cost:[@@maxCost@@,'Mean cost per attempt · $0–$@@maxCost@@'],seconds:[@@maxTime@@,'Mean time per attempt · 0–@@maxTime@@ seconds'],fix:[@@maxFix@@,'Cost per verified fix · $0–$@@maxFix@@']};
+const buttons=document.querySelectorAll('button');
+for(const button of buttons)button.onclick=()=>{
+  const key=button.dataset.key,[max,caption]=metrics[key];
+  for(const b of buttons)b.setAttribute('aria-pressed',String(b===button));
+  document.querySelector('.scale').textContent=caption;
+  for(const bar of document.querySelectorAll('.bar')){
+    const value=Number(bar.dataset[key]);
+    bar.querySelector('i').style.setProperty('--w',100*value/max+'%');
+    bar.querySelector('strong').textContent=key==='seconds'?value.toFixed(1)+'s':'$'+value.toFixed(2);
+  }
+};
+</script>
+</body></html>

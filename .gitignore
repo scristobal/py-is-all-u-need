@@ -1,2 +1,10 @@
 diagnostics/
 __pycache__/
+# Local runs include raw model output, patches and sandbox logs.
+/runs/
+/dashboard/
+
+# Unpublished editorial drafts
+/study.html
+/article.html
+/article-header.html

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">@reload
+<title>Cost and time to fix a real bug · Toolbench</title>
+<style>
+body{max-width:1070px;margin:auto;padding:0 5% 50px;color:#172640;background:#f8f6ed;font:17px/1.55 Arial,sans-serif}a{color:inherit;text-underline-offset:4px}header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{font-weight:bold;padding:22px 0;border-bottom:1px solid}header a{text-decoration:none}header strong{letter-spacing:-.04em;font-size:23px}h1,h2{font:normal clamp(40px,6.6vw,82px)/1.01 'Times New Roman',serif;letter-spacing:-.055em;margin:19px 0}em,.tag{color:#b0371d}h2{font-size:clamp(30px,4vw,43px);margin-top:42px}p{max-width:740px}.tag,table,.note,code{font:14px/1.5 'Liberation Mono',monospace}.tag{margin-top:38px;font-weight:bold;text-transform:uppercase;letter-spacing:.07em}.score{background:#172640;color:#f8f6ed;padding:18px 26px 26px;border-radius:12px;margin:27px 0}.score b{font:normal 34px 'Times New Roman',serif;color:#ff926e;margin-right:6px}progress{width:100%;height:8px;display:block;margin-top:18px;accent-color:#ff926e}.scroll{overflow-x:auto;border-top:2px solid}table{width:100%;white-space:nowrap;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #cdcdc5;padding:10px 8px}th:first-child,td:nth-child(2){text-align:left}tbody tr:nth-child(3n){border-bottom:2px solid #172640;background:#f3ecde}.note{font-size:13px;color:#516071}details{max-width:740px}summary{cursor:pointer;font-weight:bold}footer{margin-top:45px;padding:17px 0;border-top:1px solid}pre{padding:16px;background:#ecebe2;white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid #b0371d}@media(max-width:700px){.score .row{align-items:flex-start;flex-direction:column}.score b{font-size:28px}table{font-size:12px}header{font-size:14px}}
+</style>
+<header><strong><a href="../">&gt;_ Toolbench</a></strong><span class="note" id="quota"></span><a href="https://scristobal.github.io/py-is-all-u-need/">Is Python all you need? ↗</a></header>
+<div class="tag">Field test 02 &nbsp; / &nbsp; more-itertools #1407</div>
+<h1>Can Python+uv<br><em>fix a real bug?</em></h1>
+<p>How much time and money does it take to fix the same <a href="https://github.com/more-itertools/more-itertools/issues/1407">iterator bug</a> with Python+uv, four tools (Bash, read, write and edit), or Bash only? The agent has to find the file, explain the bug, fix it and add a test. Neither the upstream patch nor its regression test is visible.</p>
+<div class="score"><div class="row"><span><b>$@cost</b> estimated total</span><span><b>@time s</b> mean time</span><span><b>@passed</b> suite passes</span><span><b>@graded / @total</b> graded</span></div><progress value="@graded" max="@total"></progress></div>
+<h2>Cost and time per attempt</h2>
+<div class="scroll"><table><thead><tr><th>Setting</th><th>Setup</th><th>Mean USD</th><th>Mean time</th><th>Suite pass</th><th>+ New test</th><th>Graded</th></tr></thead><tbody>@summary</tbody></table></div>
+<p class="note">Means include failures. Times include model and tool calls, but not quota waits or independent grading. Costs use catalog rates, not subscription charges. Each row gets two attempts. A dash means not yet graded.</p>
+<details><summary>What went wrong in the library?</summary><p>Read all 20 items, seek to position 24, then move back one. The cursor should still be past the end. Instead, the iterator returns item 19.</p><pre><code>s = mi.seekable([str(n) for n in range(20)])
+list(s)
+s.seek(24)
+s.relative_seek(-1)
+print(list(s))  # ['19'], expected []</code></pre><p>A second example checks that moving back five from position 24 yields item 19. No source path is supplied.</p></details>
+<h2>What counts as a fix?</h2>
+<p>Only the candidate’s package files go into a clean copy of the maintainer’s test environment. The original 944 tests and the added regression test must finish successfully, with the same five skips as the reference run. “+ New test” counts suite passes where the agent’s own new test also failed on the original code and passed on its patch.</p>
+<p>The checkout comes from <a href="https://github.com/more-itertools/more-itertools/tree/38a26e64cb4527d8130cc1c64bb182cd3841946e">38a26e6</a>. The regression test is from <a href="https://github.com/more-itertools/more-itertools/pull/1415">upstream PR #1415</a>. All trial code runs offline inside a sandbox. Python+uv uses a fresh private uv project per attempt, removed before grading. The other setups ran in a separate batch, so service latency may differ. The models may have encountered the public project before. One issue cannot establish general repository-level performance.</p>
+<footer><a href="../">Six-task comparison and runner status ↗</a></footer>
+<script>
+async function allowance(){
+  try {
+    const {state,usage}=await (await fetch('../usage.json',{cache:'no-store'})).json();
+    const weekly=usage?.windows?.find(w=>w.seconds===604800);
+    document.querySelector('#quota').textContent=`Runner: ${state}`+(weekly?` · ${weekly.remaining}% weekly allowance left`:'');
+  }catch{}
+}
+if(['127.0.0.1','localhost','[::1]'].includes(location.hostname)){
+  allowance();setInterval(allowance,30000);
+}
+</script></html>
